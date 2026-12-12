@@ -2,14 +2,19 @@ import { useState, useEffect } from 'react';
 import { fetchCurrentTenant } from '../services/tenantService';
 
 /**
- * Fetch and expose the active tenant workspace configuration on mount.
+ * Fetch the active tenant workspace configuration on mount along with loading and HTTP error state.
  */
 export function useTenant() {
   const [tenant, setTenant] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchCurrentTenant().then((data) => setTenant(data));
+    fetchCurrentTenant()
+      .then((data) => setTenant(data))
+      .catch((err) => setError(err.response?.status || 500))
+      .finally(() => setLoading(false));
   }, []);
 
-  return { tenant };
+  return { tenant, loading, error };
 }

@@ -32,3 +32,8 @@ Run `node seed.js` inside the backend folder. It deletes old tenants and adds:
 ## Admin API
 - GET /api/admin/tenants: list all tenants
 - POST /api/admin/tenants: create a tenant
+
+## Verification (Day 6)
+- Ran node seed.js successfully (Master DB Connected, both companies seeded).
+- Confirmed in MongoDB Compass: tenantos_master.tenants has 2 records (company-a, company-b).
+- Duplicate subdomain on POST /api/admin/tenants returns HTTP 409.

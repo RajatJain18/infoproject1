@@ -37,3 +37,7 @@ Run `node seed.js` inside the backend folder. It deletes old tenants and adds:
 - Ran node seed.js successfully (Master DB Connected, both companies seeded).
 - Confirmed in MongoDB Compass: tenantos_master.tenants has 2 records (company-a, company-b).
 - Duplicate subdomain on POST /api/admin/tenants returns HTTP 409.
+
+## Postman Results
+- GET /api/admin/tenants returns 200 with company-a and company-b.
+- POST /api/admin/tenants with an existing subdomain returns 409 Conflict.

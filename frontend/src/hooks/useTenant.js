@@ -12,7 +12,10 @@ export function useTenant() {
   useEffect(() => {
     fetchCurrentTenant()
       .then((data) => setTenant(data))
-      .catch((err) => setError(err.response?.status || 500))
+      .catch((err) => {
+        const status = err.code === 'ECONNABORTED' ? 408 : err.response?.status || 500;
+        setError(status);
+      })
       .finally(() => setLoading(false));
   }, []);
 

@@ -35,6 +35,7 @@ export default function LoginForm({
 }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
 
   const clearFieldError = (field) => {
@@ -100,23 +101,35 @@ export default function LoginForm({
         <label className="form-label" htmlFor="login-password">
           Password
         </label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          className={`form-input${errors.password ? ' form-input-error' : ''}`}
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => {
-            setPassword(event.target.value);
-            clearFieldError('password');
-          }}
-          aria-invalid={Boolean(errors.password)}
-          aria-describedby={errors.password ? 'login-password-error' : undefined}
-          disabled={isSubmitting}
-          required
-        />
+        <div className="password-wrapper">
+          <input
+            id="login-password"
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            className={`form-input form-input-password${errors.password ? ' form-input-error' : ''}`}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => {
+              setPassword(event.target.value);
+              clearFieldError('password');
+            }}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? 'login-password-error' : undefined}
+            disabled={isSubmitting}
+            required
+          />
+          <button
+            type="button"
+            className="toggle-password-btn"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            disabled={isSubmitting}
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
         {errors.password ? (
           <span id="login-password-error" className="form-error" role="alert">
             {errors.password}

@@ -12,7 +12,10 @@ export default function BrandingHeader({
   const logo = branding?.logo || '';
 
   return (
-    <header className="branding-header">
+    <header
+      className="branding-header"
+      style={{ '--primary-color': primaryColor }}
+    >
       <CompanyLogo
         logo={logo}
         companyName={companyName}

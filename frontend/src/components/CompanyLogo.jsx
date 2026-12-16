@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 /**
  * Extract up to two uppercase initials from a company name for logo fallback display.
  */
@@ -10,19 +12,28 @@ function getCompanyInitials(companyName) {
 }
 
 /**
- * Render the tenant company logo image or a monogram badge when no logo URL is set.
+ * Render the tenant company logo image or fall back to a monogram badge when missing or broken.
  */
 export default function CompanyLogo({
   logo,
   companyName = 'TenantOS',
   primaryColor = '#2563eb',
 }) {
-  if (logo) {
+  const [hasImageError, setHasImageError] = useState(false);
+  const normalizedLogo = typeof logo === 'string' ? logo.trim() : '';
+  const safeName = companyName?.trim() || 'TenantOS';
+
+  useEffect(() => {
+    setHasImageError(false);
+  }, [normalizedLogo]);
+
+  if (normalizedLogo && !hasImageError) {
     return (
       <img
         className="company-logo"
-        src={logo}
-        alt={`${companyName} logo`}
+        src={normalizedLogo}
+        alt={`${safeName} logo`}
+        onError={() => setHasImageError(true)}
       />
     );
   }
@@ -31,9 +42,9 @@ export default function CompanyLogo({
     <div
       className="company-logo-fallback"
       style={{ backgroundColor: primaryColor }}
-      aria-label={`${companyName} logo`}
+      aria-label={`${safeName} logo`}
     >
-      {getCompanyInitials(companyName)}
+      {getCompanyInitials(safeName)}
     </div>
   );
 }

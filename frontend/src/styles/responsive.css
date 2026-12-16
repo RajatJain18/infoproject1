@@ -1,0 +1,54 @@
+@media (max-width: 640px) {
+  .login-page {
+    padding: 20px 16px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .login-card {
+    max-width: 100%;
+    padding: 28px 22px;
+    border-radius: 14px;
+  }
+
+  .company-logo,
+  .company-logo-fallback {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .branding-title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-page {
+    padding: 16px 12px;
+    padding-top: 28px;
+  }
+
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .form-input,
+  .submit-btn {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .toggle-password-btn {
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input,
+  .toggle-password-btn,
+  .submit-btn {
+    transition: none;
+  }
+}

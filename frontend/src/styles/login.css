@@ -120,6 +120,14 @@
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   box-sizing: border-box;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.form-input:hover:not(:disabled):not(:focus) {
+  border-color: #94a3b8;
 }
 
 .form-input:focus {
@@ -128,12 +136,23 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 18%, transparent);
 }
 
+.form-input:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
 .form-input-password {
   padding-right: 64px;
 }
 
 .form-input-error {
   border-color: #dc2626;
+}
+
+.form-input-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
 }
 
 .password-wrapper {
@@ -153,6 +172,24 @@
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.toggle-password-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.toggle-password-btn:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+.toggle-password-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .form-error {
@@ -166,6 +203,11 @@
   border-radius: 10px;
   font-size: 13px;
   font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.login-form .login-alert {
+  margin-bottom: 0;
 }
 
 .login-alert-error {
@@ -191,4 +233,29 @@
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.12s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary-color, #2563eb) 88%, #000000);
+  box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--primary-color, #2563eb) 45%, transparent);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--primary-color, #2563eb);
+  outline-offset: 2px;
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }

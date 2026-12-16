@@ -1,4 +1,5 @@
 import CompanyLogo from './CompanyLogo';
+import { resolvePrimaryColor } from '../utils/theme';
 
 /**
  * Display tenant branding header with company logo, workspace name, and subdomain badge.
@@ -8,7 +9,7 @@ export default function BrandingHeader({
   subdomain = '',
   branding = {},
 }) {
-  const primaryColor = branding?.primaryColor || '#2563eb';
+  const primaryColor = resolvePrimaryColor(branding?.primaryColor);
   const logo = branding?.logo || '';
 
   return (

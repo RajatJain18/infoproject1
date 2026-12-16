@@ -2,6 +2,7 @@ import { useState } from 'react';
 import BrandingHeader from '../components/BrandingHeader';
 import LoginForm from '../components/LoginForm';
 import { loginUser } from '../services/authService';
+import { resolvePrimaryColor } from '../utils/theme';
 import '../styles/login.css';
 import '../styles/responsive.css';
 
@@ -16,7 +17,7 @@ export default function Login({ tenant }) {
   const companyName = tenant?.companyName || 'TenantOS';
   const subdomain = tenant?.subdomain || '';
   const branding = tenant?.branding || {};
-  const primaryColor = branding.primaryColor || '#2563eb';
+  const primaryColor = resolvePrimaryColor(branding.primaryColor);
 
   const handleLoginSubmit = async ({ email, password }) => {
     setIsSubmitting(true);
